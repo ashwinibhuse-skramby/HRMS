@@ -1,0 +1,234 @@
+/* NotificationFeed.css */
+
+.notification-feed {
+  width: 100%;
+  max-width: 1008px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: #ffffff;
+}
+
+.notification-container {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 11px 20px;
+  border-bottom: 1px solid #f3f4f6;
+  transition: all 0.3s ease;
+  transform: translateX(0);
+  opacity: 1;
+  max-height: 1000px;
+  position: relative;
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+}
+
+.notification-item:hover {
+  background-color: #f9fafb;
+}
+
+.notification-item.deleting {
+  transform: translateX(-100%);
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.notification-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: white;
+  font-weight: 500;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.notification-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.notification-time {
+  font-size: 13px;
+  color: #9ca3af;
+  font-weight: 400;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.notification-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.delete-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 20px;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.notification-item:hover .delete-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.delete-btn:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .notification-feed {
+    padding: 12px;
+    max-width: 100%;
+  }
+  
+  .notification-container {
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  .notification-item {
+    padding: 11px 16px;
+    gap: 12px;
+  }
+  
+  .notification-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .avatar-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+  
+  .notification-title {
+    font-size: 15px;
+  }
+  
+  .notification-subtitle {
+    font-size: 13px;
+  }
+  
+  .notification-time {
+    font-size: 12px;
+  }
+  
+  .notification-header {
+    gap: 8px;
+  }
+
+  .delete-btn {
+    right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification-feed {
+    padding: 8px;
+  }
+  
+  .notification-item {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  
+  .notification-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .avatar-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  
+  .notification-title {
+    font-size: 14px;
+  }
+  
+  .notification-subtitle {
+    font-size: 12px;
+  }
+  
+  .notification-time {
+    font-size: 11px;
+  }
+
+  .delete-btn {
+    right: 8px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

@@ -1,0 +1,240 @@
+.sidebar {
+  width: 250px;
+  background-color: #f9f8f8;
+  height: 100vh;
+  border-radius: 0;
+  /* box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); */
+  position: fixed;
+  left: 0;
+  top: 0;
+}
+
+.sidebar-header {
+  padding: 10px 0;
+}
+
+.sidebar-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: #8b5cf6;
+  color: white;
+  text-align: center;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.sidebar-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.sidebar-nav .nav-link {
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: #6b7280;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  margin: 0;
+}
+
+.sidebar-nav .nav-link:hover {
+  background-color: #f3f4f6;
+  color: #374151;
+  text-decoration: none;
+}
+
+.sidebar-nav .nav-link.active {
+  background-color: #e0e7ff;
+  color: #6366f1;
+  font-weight: 600;
+}
+
+.sidebar-nav .nav-link.active:hover {
+  background-color: #e0e7ff;
+  color: #6366f1;
+}
+
+.sidebar-nav .nav-item {
+  width: 100%;
+}
+
+.theme-toggle {
+  border-top: 1px solid #e5e7eb;
+  margin-top: auto;
+}
+
+.btn-light-theme {
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-light-theme:hover {
+  background-color: #5856eb;
+  color: white;
+}
+
+.btn-dark-theme {
+  background-color: transparent;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-dark-theme:hover {
+  background-color: #f3f4f6;
+  color: #374151;
+  border-color: #9ca3af;
+}
+
+/* Icon styling */
+.sidebar-nav .nav-link svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0.8;
+}
+
+.sidebar-nav .nav-link.active svg {
+  opacity: 1;
+}
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Remove focus outline for better appearance */
+.nav-link:focus,
+.btn:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 80vw;
+    max-width: 320px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: -270px;
+    transition: left 0.3s cubic-bezier(.4,0,.2,1);
+    box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+    background: #fafafa;
+    border-radius: 0 8px 8px 0;
+  }
+  .sidebar.open {
+    left: 0;
+    transition: left 0.3s cubic-bezier(.4,0,.2,1);
+  }
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.25);
+    z-index: 1100;
+    display: none;
+  }
+  .sidebar-overlay.open {
+    display: block;
+  }
+  .sidebar-close-mobile {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 8px 8px 0 0;
+  }
+  .sidebar-close-btn {
+    background: none;
+    border: none;
+    padding: 6px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+    outline: none;
+  }
+  .sidebar-close-btn:hover {
+    background: #f3f4f6;
+  }
+}
+
+@media (min-width: 769px) {
+  .sidebar-overlay {
+    display: none !important;
+  }
+  .sidebar-close-mobile {
+    display: none !important;
+  }
+  .sidebar {
+    left: 0 !important;
+    position: fixed;
+    width: 250px;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .sidebar {
+    z-index: 1000;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    transition: left 0.3s ease;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+  }
+
+  .sidebar-overlay.open {
+    display: block;
+  }
+
+  .sidebar-close-mobile {
+    display: block;
+    text-align: right;
+    padding: 10px 15px;
+  }
+
+  .sidebar-close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+  }
+}
+
+/* Hide mobile close button on desktop */
+@media (min-width: 769px) {
+  .sidebar-close-mobile {
+    display: none;
+    /* z-index: 99999; */
+  }
+}

@@ -1,0 +1,218 @@
+/* Employee Table */
+.tableCard {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  overflow-x: auto;
+}
+
+.employeeTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+@media (max-width: 900px) {
+  .tableCard {
+    padding: 12px;
+  }
+  .employeeTable {
+    font-size: 14px;
+    min-width: 480px;
+  }
+  .tableHeaderRow th, .tableCell {
+    padding: 8px 4px;
+  }
+  .employeeAvatar {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tableCard {
+    padding: 6px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  .employeeTable, .employeeTable thead, .employeeTable tbody, .employeeTable th, .employeeTable td, .employeeTable tr {
+    display: block;
+    width: 100%;
+  }
+  .employeeTable thead {
+    display: none;
+  }
+  .employeeTable tr {
+    margin-bottom: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    background: #fff;
+    padding: 8px;
+  }
+  .employeeTable td {
+    padding: 10px 8px;
+    text-align: left;
+    border: none;
+    position: relative;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .employeeTable td:before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #64748b;
+    min-width: 100px;
+    display: inline-block;
+  }
+  .employeeAvatar {
+    width: 24px;
+    height: 24px;
+  }
+  .tableHeaderRow, .tableRow {
+    display: block;
+    width: 100%;
+  }
+}
+
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.tableTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.viewAllLink {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+  padding: 0;
+}
+
+.viewAllLink:hover {
+  color: #1e40af;
+  text-decoration: none;
+}
+
+.employeeTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableHeaderRow th {
+  text-align: left;
+  padding: 12px 0;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.tableRow {
+  border-bottom: 1px solid #f8fafc;
+  transition: background-color 0.2s ease;
+}
+
+.tableRow:hover {
+  background-color: #f8fafc;
+}
+
+.tableCell {
+  padding: 16px 0;
+  vertical-align: middle;
+}
+
+.employeeInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.employeeAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.employeeAvatar:hover {
+  transform: scale(1.1);
+}
+
+.employeeName {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.employeeText {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.statusChip {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid;
+  transition: all 0.2s ease;
+}
+
+.statusOnTime {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.statusLate {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .employee-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .tableCard {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .employeeTable {
+    font-size: 12px;
+  }
+  
+  .tableCell {
+    padding: 12px 0;
+  }
+  
+  .employeeAvatar {
+    width: 28px;
+    height: 28px;
+  }
+}

@@ -1,0 +1,147 @@
+/* Stats Cards */
+.statsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+  .statsGrid {
+    gap: 16px;
+  }
+  .statCard {
+    width: 48%;
+    min-width: 180px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .statsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .statCard {
+    width: 100%;
+    min-width: unset;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  .statValue {
+    font-size: 24px;
+  }
+}
+
+.statCard {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+  width: 290px;
+}
+
+.statCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.statCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.statCardLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statIcon {
+  color: #6366f1;
+  width: 20px;
+  height: 20px;
+}
+
+.statTitle {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.trendIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.trendUp {
+  color: #10b981;
+}
+
+.trendDown {
+  color: #ef4444;
+}
+
+.statValue {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.statFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statBadge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.statBadgeUp {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.statBadgeDown {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.statUpdate {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stat-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .stat-card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .statCard {
+    width: 100%;
+  }
+}
